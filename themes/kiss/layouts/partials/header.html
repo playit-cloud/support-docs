@@ -71,6 +71,15 @@
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
+  .article-content a[href],
+  .article-content a[href] strong {
+    color: #b84619;
+  }
+
+  .dark .article-content a[href],
+  .dark .article-content a[href] strong {
+    color: #ff6b35;
+  }
 </style>
 {{- range .Site.Params.Assets.customCSS -}}
 <link rel='stylesheet' href='{{ . | absURL }}'>
