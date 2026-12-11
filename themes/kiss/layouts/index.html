@@ -1,104 +1,101 @@
 {{ define "main" }}
+{{ $categories := partialCached "guide-categories.html" .Site .Site.Language.Lang }}
+{{ $gettingStarted := where $categories "id" "getting-started" }}
+{{ $playitReference := where $categories "id" "playit-reference" }}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-  <!-- Hero Section -->
-  <div class="mb-8 sm:mb-12">
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mb-4 text-[#1e293b] dark:text-[#e2e8f0]">
+  <header class="mb-8 sm:mb-10">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mb-4">
       Support Docs
     </h1>
-    <p class="text-base sm:text-lg text-[#1e293b]/70 dark:text-[#e2e8f0]/70 mb-6 sm:mb-8">
+    <p class="text-base sm:text-lg text-[#1e293b]/70 dark:text-[#e2e8f0]/70 mb-6">
       Documentation to help you get up and running with your self-hosted server and <a href="https://playit.gg" class="text-playit-orange hover:underline">playit.gg</a>
     </p>
-    
-    <!-- Search -->
+
     <div class="relative">
-      <label class="flex items-center gap-2 px-4 py-3 bg-white dark:bg-navy-800 border border-playit-orange/30 dark:border-playit-orange/20 rounded">
-        <span class="text-playit-orange dark:text-playit-orange">$</span>
-        <input 
-          type="text" 
+      <label class="flex items-center gap-2 px-4 py-3 bg-white dark:bg-navy-800 border border-playit-orange/30 dark:border-playit-orange/20 rounded focus-within:ring-2 focus-within:ring-playit-orange">
+        <span class="text-playit-orange" aria-hidden="true">$</span>
+        <span class="sr-only">Search support docs</span>
+        <input
+          type="text"
           id="home-search-input"
-          placeholder="search docs..."
-          class="flex-1 bg-transparent border-none outline-none text-[#1e293b] dark:text-[#e2e8f0] placeholder-[#1a1f1c]/40 dark:placeholder-[#e0e6e3]/40"
+          placeholder="Search support docs"
+          class="w-full min-w-0 bg-transparent border-none outline-none text-[#1e293b] dark:text-[#e2e8f0] placeholder-[#1a1f1c]/40 dark:placeholder-[#e0e6e3]/40"
         />
       </label>
       <div id="home-search-results" class="hidden absolute top-full left-0 right-0 mt-2 bg-white dark:bg-navy-800 border border-playit-orange/30 dark:border-playit-orange/20 rounded shadow-lg z-50 max-h-96 overflow-y-auto"></div>
     </div>
-  </div>
+  </header>
 
-  <!-- Articles by Category (from data/categories.yaml) -->
-  {{ $allPages := where .Site.RegularPages "Params.hidden" "ne" true }}
-  {{ $categoriesData := .Site.Data.categories }}
-  
-  <!-- Dynamic Categories -->
-  {{ $allCategoryTags := slice }}
-  {{ range $categoriesData.categories }}
-    {{ $category := . }}
-    {{ $categoryPages := where $allPages "Params.tags" "intersect" $category.tags }}
-    {{ if $categoryPages }}
-    <section class="mb-12">
-      <h2 class="text-2xl font-heading font-semibold text-playit-orange dark:text-playit-orange mb-4 uppercase tracking-wider">{{ $category.name }}</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {{ range $categoryPages }}
-        <a href="{{ .RelPermalink }}" class="block p-4 bg-white dark:bg-navy-800 border border-playit-orange/30 dark:border-playit-orange/20 rounded hover:border-playit-orange/50 group">
-          <h3 class="font-heading font-semibold text-[#1e293b] dark:text-[#e2e8f0] mb-2 group-hover:text-playit-orange dark:group-hover:text-playit-orange">
-            {{ .Title }}
-          </h3>
-          <p class="text-sm text-[#1e293b]/60 dark:text-[#e2e8f0]/60 line-clamp-2">
-            {{ $summarySplits := split .RawContent "<!--start-summary-->" }}
-            {{ if ge (len $summarySplits) 2 }}
-              {{ index $summarySplits 1 | plainify | safeHTML | truncate 120 }}
-            {{ else }}
-              {{ .Summary | plainify | safeHTML | truncate 120 }}
-            {{ end }}
-          </p>
+  <nav aria-label="Guide categories" class="mb-10">
+    <ul class="flex flex-wrap gap-2">
+      {{ range $categories }}
+      <li>
+        <a href="#{{ .id }}" class="block rounded border border-playit-orange/30 dark:border-playit-orange/20 px-3 py-2 text-sm font-medium hover:bg-playit-orange/10 dark:hover:bg-playit-orange/5">
+          {{ .name }}
         </a>
-        {{ end }}
-      </div>
-    </section>
-    {{ end }}
-    <!-- Collect all category tags for "Other" section -->
-    {{ range $category.tags }}
-      {{ $allCategoryTags = $allCategoryTags | append . }}
-    {{ end }}
-  {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </nav>
 
-  <!-- Other (uncategorized articles) -->
-  {{ if $categoriesData.showOther }}
-  {{ $others := slice }}
-  {{ range $allPages }}
-    {{ $hasCategoryTag := false }}
-    {{ if .Params.tags }}
-      {{ range .Params.tags }}
-        {{ if in $allCategoryTags . }}
-          {{ $hasCategoryTag = true }}
+  {{ range $categories }}
+  {{ if and $gettingStarted (eq .id "playit-reference") }}{{ continue }}{{ end }}
+  {{ $isGameCategory := eq .id "game-servers" }}
+  {{ $isCompactCategory := in (slice "getting-started" "playit-reference") .id }}
+  {{ $referenceBesideStart := slice }}
+  {{ if eq .id "getting-started" }}
+    {{ $referenceBesideStart = $playitReference }}
+  {{ end }}
+  {{ $groups := .groups }}
+  {{ range $referenceBesideStart }}
+    {{ $referenceGuides := slice }}
+    {{ range .groups }}
+      {{ $referenceGuides = $referenceGuides | append .guides }}
+    {{ end }}
+    {{ $groups = $groups | append (dict "id" .id "name" .name "guides" $referenceGuides) }}
+  {{ end }}
+  <section id="{{ .id }}" aria-labelledby="{{ .id }}-heading" class="mb-10 scroll-mt-24">
+    <h2 id="{{ .id }}-heading" class="mb-4 text-2xl font-heading font-semibold uppercase tracking-wider text-playit-orange">{{ .name }}</h2>
+    <div class="grid gap-3 {{ if $referenceBesideStart }}md:grid-cols-2 lg:grid-cols-3{{ else if $isCompactCategory }}max-w-sm{{ else if $isGameCategory }}sm:grid-cols-2 lg:grid-cols-3{{ else if gt (len .groups) 1 }}md:grid-cols-2 lg:grid-cols-3{{ end }}">
+      {{ range $groups }}
+      {{ $groupName := .name }}
+      {{ if and $referenceBesideStart (not $groupName) }}{{ $groupName = "Setup guides" }}{{ end }}
+      {{ $showGroupIcon := and $isGameCategory .allRequirePremium }}
+      {{ $guides := .guides }}
+      {{ $overview := false }}
+      {{ if $isGameCategory }}
+        {{ with where $guides "label" "Overview" }}
+          {{ $overview = index . 0 }}
+          {{ $guides = where $guides "label" "ne" "Overview" }}
         {{ end }}
       {{ end }}
-    {{ end }}
-    {{ if not $hasCategoryTag }}
-      {{ $others = $others | append . }}
-    {{ end }}
-  {{ end }}
-  {{ if $others }}
-  <section class="mb-12">
-    <h2 class="text-2xl font-heading font-semibold text-playit-orange dark:text-playit-orange mb-4 uppercase tracking-wider">Other</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      {{ range $others }}
-      <a href="{{ .RelPermalink }}" class="block p-4 bg-white dark:bg-navy-800 border border-playit-orange/30 dark:border-playit-orange/20 rounded hover:border-playit-orange/50 group">
-        <h3 class="font-heading font-semibold text-[#1e293b] dark:text-[#e2e8f0] mb-2 group-hover:text-playit-orange dark:group-hover:text-playit-orange">
-          {{ .Title }}
-        </h3>
-        <p class="text-sm text-[#1e293b]/60 dark:text-[#e2e8f0]/60 line-clamp-2">
-          {{ $summarySplits := split .RawContent "<!--start-summary-->" }}
-          {{ if ge (len $summarySplits) 2 }}
-            {{ index $summarySplits 1 | plainify | safeHTML | truncate 120 }}
+      <div{{ with .id }} id="{{ . }}"{{ end }} class="min-w-0 rounded border border-playit-orange/30 dark:border-playit-orange/20 bg-white dark:bg-navy-800 p-4 hover:border-playit-orange/50 focus-within:border-playit-orange/50{{ if .id }} scroll-mt-24{{ end }}">
+        {{ with $groupName }}
+        <h3 class="mb-2 flex items-start justify-between gap-3 font-heading font-semibold">
+          {{ if $overview }}
+          <a href="{{ $overview.page.RelPermalink }}" class="guide-link"><span class="guide-link-label">{{ . }}</span></a>
           {{ else }}
-            {{ .Summary | plainify | safeHTML | truncate 120 }}
+          <span>{{ . }}</span>
           {{ end }}
-        </p>
-      </a>
+          {{ partial "premium-badge.html" (or $showGroupIcon (and $overview $overview.page.Params.requires_premium)) }}
+        </h3>
+        {{ end }}
+        {{ if $guides }}
+        <ul class="{{ if or $isGameCategory $groupName $isCompactCategory }}space-y-2{{ else }}grid gap-2 sm:grid-cols-2 lg:grid-cols-3{{ end }}">
+          {{ range $guides }}
+          <li>
+            <a href="{{ .page.RelPermalink }}" class="guide-link flex items-start justify-between gap-3 text-sm">
+              <span class="guide-link-label">{{ .page.Title }}</span>
+              {{ partial "premium-badge.html" (and (not $showGroupIcon) .page.Params.requires_premium) }}
+            </a>
+          </li>
+          {{ end }}
+        </ul>
+        {{ end }}
+      </div>
       {{ end }}
     </div>
   </section>
-  {{ end }}
   {{ end }}
 </div>
 {{ end }}

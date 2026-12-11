@@ -1,5 +1,6 @@
 +++
 title = "Setting up a Satisfactory server on Windows"
+requires_premium = true
 tags = ["Satisfactory", "Guide"]
 description_file = "descriptions/satisfactory-windows.txt"
 +++
@@ -9,7 +10,7 @@ Download the [Satisfactory Dedicated Server](https://store.steampowered.com/app/
 
 ### Create the tunnel
 
-* **Type:** TCP/UDP
+* **Type:** TCP/UDP (requires Playit Premium)
 * **Port Count:** 2
 * **Local IP:** 127.0.0.1
 * **Port:** NULL

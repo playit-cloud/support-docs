@@ -1,5 +1,6 @@
 +++
-title = "Set up a BeamMP server with playit"
+title = "Set up a BeamMP server with playit (Windows)"
+requires_premium = true
 tags = ["guide", "game", "BeamNG", "BeamMP"]
 description_file = "descriptions/playit-beamng-beammp-server.txt"
 +++
