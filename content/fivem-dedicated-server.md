@@ -12,4 +12,3 @@ FiveM dedicated servers run on Windows and Linux. Choose the guide for the compu
 * Windows: {{< link "fivem-dedicated-server-windows.md" >}}
 * Linux: {{< link "fivem-dedicated-server-linux.md" >}}
 
-{{< fivem-platform-redirect >}}
