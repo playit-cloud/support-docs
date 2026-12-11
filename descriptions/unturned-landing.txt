@@ -1,1 +1,0 @@
-How to host an Unturned server with playit.gg on Windows or Linux.

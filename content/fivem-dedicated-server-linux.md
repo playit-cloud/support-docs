@@ -27,8 +27,6 @@ sudo apt install ca-certificates curl gnupg tar xz-utils tmux
 
 Open the [Cfx.re server downloads](https://docs.fivem.net/docs/server-download/?os=linux&platform=legacy). Select **FiveM / RedM**, **Linux**, and **Recommended**. On a Linux desktop, you can click **Download** and extract `fx.tar.xz` into `~/fivem/server` with your archive manager. For an SSH-only server, copy the download link and use the commands below.
 
-{{< image src="post-img/fivem-linux-download.jpg" alt="Cfx.re download page with FiveM / RedM, Linux, and Recommended selected above the fx.tar.xz download" >}}
-
 From your SSH shell, change `PASTE_LINUX_ARTIFACT_URL_HERE` to that link and run:
 
 ```bash
@@ -89,8 +87,6 @@ In txAdmin, check that the PIN matches the one in the server terminal. If the PI
 
 6. In **Input Parameters**, open the [Cfx.re Portal](https://portal.cfx.re/servers/registration-keys). If this server already has a registration key, open its entry and click **Copy Key**. To create a key, click the **+** tile under **Active**. Enter the server name, tagline, description, and language. Scroll down and click **Generate Key**. Open the new server entry and click **Copy Key**.
 
-{{< image src="post-img/fivem-setup-registration-key.png" alt="Cfx Portal registration form with the required name, tagline, description, and language fields" >}}
-
    Return to txAdmin and paste the key into **Server Registration Key**, then click **Run Recipe**. When it finishes, click **Next**.
 7. On the `server.cfg` screen, check that both endpoints use local port `30120`. The standard recipe listens on all local IPv4 interfaces, so the playit agent on the same machine can reach it through `127.0.0.1`.
 
@@ -145,8 +141,6 @@ Open the claim link when it appears and sign in to playit. In the dashboard, ope
 
 Choose **Other software**. Enter **FiveM** as the game, select **TCP + UDP**, and enter `30120` in **Port your program uses**. Leave it set to one port. Acknowledge the usage notice and click **Continue** in the dialog. Click **Continue** again to move to the next step. Custom TCP + UDP tunnels require [playit Premium](https://playit.gg/pricing).
 
-{{< image src="post-img/fivem-tunnel-wizard-full.png" alt="playit Other software dialog with FiveM, TCP + UDP, and local port 30120" >}}
-
 Enter a tunnel name, then select the Linux server's agent under **Computer running playit**. Choose a public endpoint and click **Create tunnel**. In the new tunnel's **Origin Configuration** tab, confirm these settings.
 
 ```text
@@ -157,10 +151,6 @@ Proxy Protocol: None
 
 For **Local IP**, enter `127.0.0.1`. This tells the playit agent to connect to FXServer on the same machine. Click **Save** if you changed the settings. FiveM uses TCP and UDP on the same local port. If your server already uses a custom game port, enter that port in playit and confirm both `endpoint_add` lines use it. Keep the txAdmin panel on port `40120` private.
 
-The screenshot shows an existing Linux server with custom local port `44280`. Use `30120` for the basic setup above.
-
-{{< image src="post-img/fivem-linux-loopback-origin.png" alt="The Debian tunnel origin showing Local IP 127.0.0.1, custom local port 44280, and public port 36632" >}}
-
 ## 5. Join from FiveM
 
 1. Copy the public hostname or IPv4 address and port from the tunnel page.
@@ -170,15 +160,11 @@ The screenshot shows an existing Linux server with custom local port `44280`. Us
 >stallion-chicago.tun.ply.gg:36632
 ```
 
-Use your own hostname and public port. The screenshot uses public port `36632`. The playit dashboard assigns the public port when you create your tunnel.
-
-{{< image src="post-img/fivem-linux-join-native.png" alt="FiveM Browse Servers with the Linux playit address entered and the matching server's Connect button visible" >}}
+Use your own hostname and public port. The playit dashboard assigns the public port when you create your tunnel.
 
 3. Confirm that the result shows your server, then click **Connect** or press **Enter** with the search box focused. If FiveM asks to switch game builds, let it restart and continue. Wait until your character spawns and you can move around.
 
-{{< image src="post-img/fivem-linux-gameplay.jpg" alt="A player spawned inside an apartment after joining the Linux FiveM server through playit" >}}
-
-The screenshot shows a Qbox session. The basic recipe spawns your character directly into freeroam.
+The basic recipe spawns your character directly into freeroam.
 
 Share your public address and port with your players. Keep FXServer and the playit agent running while anyone is playing.
 

@@ -1,7 +1,7 @@
 {{ $categories := partialCached "guide-categories.html" .Site .Site.Language.Lang }}
 {{ $currentURL := .RelPermalink }}
 
-<aside id="sidebar" class="hidden lg:block w-full lg:w-64 shrink-0 border-r border-playit-accent/20 dark:border-[#333333] bg-white dark:bg-navy-800 overflow-y-auto fixed lg:relative inset-0 lg:inset-auto z-50 lg:z-auto top-[63px] lg:top-0 h-[calc(100vh-49px)] lg:h-auto">
+<aside id="sidebar" class="hidden lg:block w-full lg:w-64 shrink-0 border-r border-playit-orange/20 dark:border-playit-orange/10 bg-white dark:bg-navy-800 overflow-y-auto fixed lg:relative inset-0 lg:inset-auto z-50 lg:z-auto top-[63px] lg:top-0 h-[calc(100vh-49px)] lg:h-auto">
   <div class="p-4 space-y-6">
     <div class="relative">
       <input
@@ -9,16 +9,16 @@
         id="search-input"
         aria-label="Search support docs"
         placeholder="$ search docs..."
-        class="w-full px-3 py-2 bg-white dark:bg-navy-900 border border-playit-accent/20 dark:border-[#333333] rounded text-sm focus:outline-none focus:border-playit-accent dark:focus:border-playit-accent focus:ring-1 focus:ring-playit-accent"
+        class="w-full px-3 py-2 bg-[#f1f5f9] dark:bg-navy-900 border border-playit-orange/20 dark:border-playit-orange/10 rounded text-sm focus:outline-none focus:border-playit-orange dark:focus:border-playit-orange focus:ring-1 focus:ring-playit-orange"
       />
-      <div id="search-results" class="hidden absolute top-full left-0 right-0 mt-1 bg-white dark:bg-navy-800 border border-playit-accent/20 dark:border-[#333333] rounded shadow-lg z-50 max-h-96 overflow-y-auto"></div>
+      <div id="search-results" class="hidden absolute top-full left-0 right-0 mt-1 bg-white dark:bg-navy-800 border border-playit-orange/20 dark:border-playit-orange/10 rounded shadow-lg z-50 max-h-96 overflow-y-auto"></div>
     </div>
 
     <nav aria-label="Support guides" class="space-y-6">
       {{ range $categories }}
       {{ $isGameCategory := eq .id "game-servers" }}
       <div>
-        <h2 class="text-xs font-heading font-semibold text-playit-accent-ink uppercase tracking-wider mb-2">{{ .name }}</h2>
+        <h2 class="text-xs font-heading font-semibold text-playit-orange uppercase tracking-wider mb-2">{{ .name }}</h2>
         {{ range .groups }}
         {{ $groupName := .name }}
         {{ $showGroupIcon := and $isGameCategory .allRequirePremium }}
@@ -32,7 +32,7 @@
           {{ range .guides }}
           {{ $isCurrent := eq $currentURL .page.RelPermalink }}
           <li>
-            <a href="{{ .page.RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }} class="guide-link flex items-start justify-between gap-3 px-2 py-1 text-sm {{ if $isCurrent }}text-playit-accent-ink bg-playit-accent/10 dark:bg-white/5 border-l-2 border-playit-accent{{ else }}text-[#1e293b]/70 dark:text-[#e2e8f0]/70 hover:text-playit-accent-ink hover:bg-playit-accent/5 dark:hover:bg-white/5{{ end }}">
+            <a href="{{ .page.RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }} class="guide-link flex items-start justify-between gap-3 px-2 py-1 text-sm {{ if $isCurrent }}text-playit-orange bg-playit-orange/10 dark:bg-playit-orange/5 border-l-2 border-playit-orange{{ else }}text-[#1e293b]/70 dark:text-[#e2e8f0]/70 hover:text-playit-orange hover:bg-playit-orange/5{{ end }}">
               <span class="guide-link-label">{{ .page.Title }}</span>
               {{ partial "premium-badge.html" (and (not $showGroupIcon) .page.Params.requires_premium) }}
             </a>

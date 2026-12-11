@@ -63,15 +63,9 @@ Local Port: 21025
 Proxy Protocol: None (if shown)
 ```
 
-{{< image src="post-img/starbound-windows-tunnel.jpg" alt="Starbound tunnel overview showing the assigned public hostname, port, and Free Network label" >}}
-
 ## Join through playit
 
-Open **Join Game**, select your character, and enter your tunnel's assigned public hostname in **Server address**. Enter its assigned public port in **Port**, then click **Join server** and wait for the world to load. Use the public hostname and port when sharing the server with friends. Use your own hostname and port in place of the screenshot values. Keep the tunnel's local port at `21025`.
-
-{{< image src="post-img/starbound-windows-join.jpg" alt="Starbound Server Info with the playit hostname and public port in separate fields" >}}
-
-{{< image src="post-img/starbound-windows-gameplay.jpg" alt="The test character fully loaded into its ship through the playit tunnel" >}}
+Open **Join Game**, select your character, and enter your tunnel's assigned public hostname in **Server address**. Enter its assigned public port in **Port**, then click **Join server** and wait for the world to load. Use the public hostname and port when sharing the server with friends. Keep the tunnel's local port at `21025`.
 
 ## Save, stop, and restart
 

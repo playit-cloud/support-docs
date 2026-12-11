@@ -12,8 +12,8 @@
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     {{ range $pages }}
       {{ if ne .Params.hidden true }}
-      <a href="{{ .RelPermalink }}" class="guide-card block p-4 bg-white dark:bg-navy-800 border rounded group">
-        <h3 class="font-heading font-semibold text-[#1e293b] dark:text-[#e2e8f0] mb-2 group-hover:text-playit-accent-ink flex items-start justify-between gap-3">
+      <a href="{{ .RelPermalink }}" class="block p-4 bg-white dark:bg-navy-800 border border-playit-orange/20 dark:border-playit-orange/10 rounded hover:border-playit-orange/40 focus-within:border-playit-orange/40 group">
+        <h3 class="font-heading font-semibold text-[#1e293b] dark:text-[#e2e8f0] mb-2 group-hover:text-playit-orange flex items-start justify-between gap-3">
           <span>{{ .Title }}</span>
           {{ partial "premium-badge.html" .Params.requires_premium }}
         </h3>

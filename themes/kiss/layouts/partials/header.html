@@ -38,14 +38,14 @@
         },
         colors: {
           'playit': {
-            'accent': 'rgb(var(--playit-accent) / <alpha-value>)',
-            'accent-ink': 'rgb(var(--playit-accent-ink) / <alpha-value>)',
+            'orange': '#ff6b35',
+            'coral': '#e85d2c',
           },
           'navy': {
-            '900': '#080808',
-            '800': '#080808',
-            '700': '#080808',
-            '600': '#080808',
+            '900': '#0d1117',
+            '800': '#161b22',
+            '700': '#1e2633',
+            '600': '#2d3748',
           },
         },
       },
@@ -61,51 +61,15 @@
 {{ end }}
 <link rel="stylesheet" href="{{ $styleURL }}">
 <style>
-  :root {
-    --playit-accent: 91 194 200;
-    --playit-accent-ink: 32 103 107;
-    --playit-search-highlight-ink: rgb(var(--playit-accent-ink));
-  }
-
-  .dark {
-    --playit-accent: 254 106 0; /* #fe6a00 */
-    --playit-accent-ink: var(--playit-accent);
-    --playit-search-highlight-ink: #ffcfaa;
-  }
-
-  .text-playit-accent-ink {
-    color: rgb(var(--playit-accent-ink));
-  }
-
-  #home-search-results mark,
-  #search-results mark {
-    background-color: rgb(var(--playit-accent) / 28%);
-    color: var(--playit-search-highlight-ink);
-    border-radius: 0.2em;
-    padding-inline: 0.1em;
-    font-weight: 600;
-  }
-
   .guide-link {
     text-decoration: none;
   }
 
   .guide-link:hover .guide-link-label,
   .guide-link:focus-visible .guide-link-label {
-    color: rgb(var(--playit-accent-ink));
+    color: #ff6b35;
     text-decoration: underline;
     text-underline-offset: 0.25em;
-  }
-
-  .guide-card {
-    border-color: rgb(var(--playit-accent) / 62%);
-    box-shadow: inset 0 0 6px rgb(var(--playit-accent) / 15%);
-  }
-
-  .guide-card:hover,
-  .guide-card:focus-within {
-    border-color: rgb(var(--playit-accent) / 85%);
-    box-shadow: inset 0 0 8px rgb(var(--playit-accent) / 22%);
   }
 </style>
 {{- range .Site.Params.Assets.customCSS -}}
@@ -119,8 +83,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta name="msapplication-TileColor" content="#fe6a00">
-<meta name="theme-color" content="#080808">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#0d1117">
 
 {{ if .Site.Config.Services.GoogleAnalytics.ID }}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ .Site.Config.Services.GoogleAnalytics.ID }}"></script>

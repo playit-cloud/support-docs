@@ -1,1 +1,0 @@
-Set up an Unturned dedicated server on Linux with SteamCMD, a Game Server Login Token, and a playit.gg tunnel.
