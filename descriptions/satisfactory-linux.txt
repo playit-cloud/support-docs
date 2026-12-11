@@ -1,1 +1,0 @@
-These guides will walk you through setting up a Satisfactory server on Linux

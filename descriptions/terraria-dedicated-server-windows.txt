@@ -1,1 +1,0 @@
-Set up a Terraria dedicated server on Windows and let friends join through a free playit tunnel.

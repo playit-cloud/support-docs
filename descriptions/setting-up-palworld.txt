@@ -1,1 +1,0 @@
-This guide will walk you through how to set up a Palworld server

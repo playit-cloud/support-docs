@@ -1,1 +1,0 @@
-Set up a Starbound dedicated server on Linux and connect through playit.gg.

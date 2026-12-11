@@ -1,1 +1,0 @@
-Install a Terraria dedicated server on Linux, keep it running with tmux, and connect through playit.

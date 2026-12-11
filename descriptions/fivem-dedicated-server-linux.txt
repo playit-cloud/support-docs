@@ -1,1 +1,0 @@
-Run a FiveM server for GTA V Legacy on Debian with txAdmin and share it through playit.gg.

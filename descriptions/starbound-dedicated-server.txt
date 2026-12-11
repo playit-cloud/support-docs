@@ -1,1 +1,0 @@
-Choose a guide for hosting a Starbound dedicated server on Windows or Linux.
