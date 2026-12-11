@@ -1,37 +1,172 @@
-# Categories configuration for sidebar and homepage
-# Each category has a name and a list of tags that articles must have to appear in that category
-
+# Guide navigation shared by the homepage and article sidebar.
+# Each page is a path relative to content/, without its extension.
+# The Overview label identifies the page linked from a game card title.
 categories:
-  - name: Minecraft
-    tags:
-      - minecraft
+  - id: getting-started
+    name: Getting started
+    groups:
+      - guides:
+          - page: run-on-linux
+          - page: host-247-with-playit
+          - page: creating-a-bat-file
 
-  - name: Platforms
-    tags:
-      - windows
-      - linux
-      - macos
+  - id: minecraft
+    name: Minecraft
+    groups:
+      - name: Server setup
+        guides:
+          - page: how-to-setup-a-mc-server
+          - page: setup-papermc-minecraft-server
+          - page: playit-companion-mc-java-plugin-and-mod
+      - name: GeyserMC
+        guides:
+          - page: use-geyser-with-playit
+          - page: use-geyser-on-paper
+          - page: use-geyser-on-fabric
+          - page: proxy-protocol-geysermc
+      - name: Add-ons and proxies
+        guides:
+          - page: add-dynmap-to-minecraft
+          - page: svc-minecraft
+          - page: proxy-protocol-papermc
+          - page: proxy-protocol-velocity
 
-  - name: Networking
-    tags:
-      - dns
-      - proxy-protocol
-      - port forwarding
-      - networking
-      - how it works
+  - id: game-servers
+    name: Game servers
+    groups:
+      - name: 7 Days to Die
+        guides:
+          - { page: 7days2die, label: Overview }
+          - page: 7days2die-dedicated-server-windows
+          - page: 7days2die-dedicated-server-linux
+      - name: Arma 3
+        guides:
+          - { page: arma-3-server, label: Overview }
+          - page: arma-3-windows
+          - page: arma-3-linux
+      - name: Barotrauma
+        guides:
+          - { page: barotrauma-server, label: Overview }
+          - page: barotrauma-windows
+          - page: barotrauma-linux
+      - name: BeamMP
+        guides:
+          - page: playit-beamng-beammp-server
+      - name: Core Keeper
+        guides:
+          - { page: corekeeper, label: Overview }
+          - page: corekeeper-windows
+          - page: corekeeper-linux
+      - name: FiveM
+        guides:
+          - { page: fivem-dedicated-server, label: Overview }
+          - page: fivem-dedicated-server-windows
+          - page: fivem-dedicated-server-linux
+      - name: Garry's Mod
+        guides:
+          - page: garrysmod-dedicated-server-windows
+      - name: Hytale
+        guides:
+          - page: hytale-dedicated-server
+      - name: Icarus
+        guides:
+          - page: icarus-dedicated-server-windows
+      - name: Killing Floor
+        guides:
+          - page: killingfloor-server-windows
+      - name: Left 4 Dead 2
+        guides:
+          - page: left4dead2-dedicated-server-windows
+      - name: Necesse
+        guides:
+          - page: creating-a-necesse-server-with-playit-windows
+      - name: Palworld
+        guides:
+          - { page: palworld-dedicated-server, label: Overview }
+          - page: palworld-server-windows
+          - page: palworld-server-linux
+      - name: Project Zomboid
+        guides:
+          - { page: project-zomboid-steam-dedicated-server, label: Overview }
+          - page: project-zomboid-windows
+          - page: project-zomboid-linux
+      - name: Satisfactory
+        guides:
+          - { page: satisfactory-server, label: Overview }
+          - page: satisfactory-windows
+          - page: satisfactory-linux
+      - name: "SCP: Secret Laboratory"
+        guides:
+          - page: playit-scpsl-server
+      - name: Starbound
+        guides:
+          - { page: starbound-dedicated-server, label: Overview }
+          - page: starbound-dedicated-server-windows
+          - page: starbound-dedicated-server-linux
+      - name: Terraria
+        guides:
+          - { page: terraria-dedicated-server, label: Overview }
+          - page: terraria-dedicated-server-windows
+          - page: terraria-dedicated-server-linux
+      - name: Unturned
+        guides:
+          - { page: unturned-dedicated-server, label: Overview }
+          - page: unturned-dedicated-server-windows
+          - page: unturned-dedicated-server-linux
+      - name: Veloren
+        guides:
+          - page: veloren-dedicated-server-windows
+      - name: Vintage Story
+        guides:
+          - page: vintage-story-dedicated-server-windows
 
-  - name: playit.gg
-    tags:
-      - playit
-      - playit.gg
+  - id: domains-and-https
+    name: Domains and HTTPS
+    groups:
+      - name: Custom domains
+        guides:
+          - page: add-external-domain
+          - page: external-domain-cloudflare
+          - page: external-domain-namecheap
+          - page: external-domain-porkbun
+          - page: external-domain-spaceship
+      - name: HTTPS tunnels
+        guides:
+          - page: https-tunnel
+          - page: using-amp-with-https
 
-  - name: External Domain
-    tags:
-      - external-domain
+  - id: troubleshooting
+    name: Troubleshooting
+    groups:
+      - name: Minecraft connection issues
+        guides:
+          - page: minecraft-timeout
+          - page: minecraft-java-unknown-host
+          - page: minecraft-bedrock-nethernet
+          - page: minecraft-friend-cant-join
+      - name: Network and DNS issues
+        guides:
+          - page: how-to-lower-ping
+          - page: is-playit-blocked
+          - page: disable-safebrowse-io
+          - page: update-your-dns
+          - page: windows-update-dns
+          - page: linux-update-dns
+          - page: macos-update-dns
+          - page: fixing-firewall-and-antivirus-issues
+      - name: Installation issues
+        guides:
+          - page: fix-apt-warning
+          - page: windows-vcruntime-missing
 
-  - name: Guides
-    tags:
-      - guide
-
-# Set to true to show an "Other" section for uncategorized articles
-showOther: true
+  - id: playit-reference
+    name: Platform
+    groups:
+      - guides:
+          - page: playit-premium
+          - page: playit-unsupported
+          - page: prohibited-uses
+          - page: what-is-proxy-protocol
+          - page: what-is-cgnat
+          - page: how-to-find-your-computers-lan-address
+          - page: ngrok-vs-playit

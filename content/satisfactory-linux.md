@@ -1,5 +1,6 @@
 +++
 title = "Setting up a Satisfactory server on Linux"
+requires_premium = true
 tags = ["Satisfactory", "Guide"]
 description_file = "descriptions/satisfactory-linux.txt"
 +++
@@ -40,7 +41,7 @@ This will tell SteamCMD to start installing the Satisfactory server inside of `~
 
 ### Create the tunnel
 
-* **Type:** TCP/UDP
+* **Type:** TCP/UDP (requires Playit Premium)
 * **Port Count:** 2
 * **Local IP:** 127.0.0.1
 * **Port:** NULL

@@ -1,0 +1,1 @@
+Run a FiveM server for GTA V Legacy on Windows with txAdmin and share it through playit.gg.
