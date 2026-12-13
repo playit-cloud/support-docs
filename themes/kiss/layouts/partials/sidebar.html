@@ -27,7 +27,7 @@
         {{ if $dropdown }}
         {{ $open := false }}
         {{ range .guides }}{{ if eq $currentURL .page.RelPermalink }}{{ $open = true }}{{ end }}{{ end }}
-        <details class="docs-dropdown"{{ if $open }} open{{ end }}>
+        <details class="docs-dropdown [&>summary]:text-playit-orange"{{ if $open }} open{{ end }}>
           {{ partial "dropdown-summary.html" (dict "title" $groupName "premium" $showGroupIcon) }}
         {{ else }}{{ with $groupName }}
         <h3 class="mt-3 mb-1 flex items-start justify-between gap-3 px-2 text-sm font-heading font-semibold">
