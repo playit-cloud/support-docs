@@ -1,0 +1,6 @@
+{{ $title := .Get "title" }}
+{{ if not $title }}{{ errorf "dropdown requires a title at %s" .Position }}{{ end }}
+<details class="docs-dropdown"{{ if eq (.Get "open") "true" }} open{{ end }}>
+  {{ partial "dropdown-summary.html" (dict "title" $title) }}
+  <div class="docs-dropdown-body">{{ .Page.RenderString (dict "display" "block") .Inner }}</div>
+</details>

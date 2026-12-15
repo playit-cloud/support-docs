@@ -285,3 +285,67 @@ hr {
   display: block;
   margin: 1.5rem auto;
 }
+
+.docs-dropdown > .docs-dropdown-label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .375rem .625rem;
+  border-radius: .375rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.docs-dropdown-label::-webkit-details-marker { display: none; }
+.docs-dropdown-label::after {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  margin-left: auto;
+  margin-right: .2rem;
+  flex: none;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  opacity: .65;
+  transform: rotate(45deg);
+}
+.docs-dropdown[open] > .docs-dropdown-label::after { transform: rotate(135deg); }
+.docs-dropdown-label:hover,
+.docs-dropdown[open] > .docs-dropdown-label,
+.docs-dropdown a[aria-current="page"] {
+  background-color: rgba(100, 116, 139, .16);
+  border-radius: .375rem;
+}
+.docs-dropdown > ul, .docs-dropdown-body { padding-inline-start: .75rem; }
+.docs-dropdown-label img { width: 21px; height: 18px; margin: 0; border: 0; box-shadow: none; }
+
+
+/* Align the game rows, premium badges, and disclosure arrows. */
+#sidebar .docs-dropdown > summary,
+#sidebar nav .guide-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21px .65rem;
+  align-items: center;
+  column-gap: .5rem;
+  padding: .375rem .625rem;
+  border: 0;
+  border-radius: .375rem;
+}
+#sidebar .docs-dropdown > ul {
+  padding-inline-start: 0;
+  margin-block-start: .125rem;
+}
+#sidebar .docs-dropdown > ul > li > a {
+  padding-inline-start: 1rem;
+}
+#sidebar .docs-dropdown > summary > img,
+#sidebar nav .guide-link > img {
+  grid-column: 2;
+  justify-self: end;
+}
+#sidebar .docs-dropdown > summary::after {
+  grid-column: 3;
+  justify-self: center;
+  margin: 0;
+}
