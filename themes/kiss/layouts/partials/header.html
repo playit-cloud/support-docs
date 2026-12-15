@@ -54,7 +54,33 @@
 </script>
 
 <!-- Custom CSS -->
-<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+{{ $stylePath := "themes/kiss/static/css/style.css" }}
+{{ $styleURL := "css/style.css" | relURL }}
+{{ if fileExists $stylePath }}
+  {{ $styleURL = printf "%s?v=%s" $styleURL (sha256 (readFile $stylePath)) }}
+{{ end }}
+<link rel="stylesheet" href="{{ $styleURL }}">
+<style>
+  .guide-link {
+    text-decoration: none;
+  }
+
+  .guide-link:hover .guide-link-label,
+  .guide-link:focus-visible .guide-link-label {
+    color: #ff6b35;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .article-content a[href],
+  .article-content a[href] strong {
+    color: #b84619;
+  }
+
+  .dark .article-content a[href],
+  .dark .article-content a[href] strong {
+    color: #ff6b35;
+  }
+</style>
 {{- range .Site.Params.Assets.customCSS -}}
 <link rel='stylesheet' href='{{ . | absURL }}'>
 {{- end -}}

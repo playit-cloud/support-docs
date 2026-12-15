@@ -1,5 +1,5 @@
 +++
-title = "Hytale Dedicated Server Guide"
+title = "Hytale Dedicated Server Guide (Windows, Linux, and macOS)"
 tags = ["hytale", "guide"]
 description_file = "descriptions/hytale-dedicated-server.txt"
 +++

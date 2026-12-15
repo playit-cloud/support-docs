@@ -1,5 +1,6 @@
 +++
 title = "Vintage Story Dedicated Server Guide"
+requires_premium = true
 tags = ["vintage story", "guide"]
 description_file = "descriptions/vintage-story-server.txt"
 +++

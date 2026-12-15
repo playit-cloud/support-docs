@@ -1,5 +1,6 @@
 +++
 title = "Add an external domain with Porkbun"
+requires_premium = true
 tags = ["external-domain"]
 description_file = "descriptions/external-domain-porkbun.txt"
 +++

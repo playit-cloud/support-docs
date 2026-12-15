@@ -11,7 +11,10 @@
         {{ partial "tags" .Params.tags }}
         {{ end }}
       </div>
-      <h1 class="title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} ::Draft{{ end }}</h1>
+      <h1 class="title flex items-start justify-between gap-3">
+        <span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} ::Draft{{ end }}</span>
+        {{ partial "premium-badge.html" .Params.requires_premium }}
+      </h1>
       <div class="content">
         {{ .Summary | plainify | safeHTML }}
         {{ if .Truncated }}

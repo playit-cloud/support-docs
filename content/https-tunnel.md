@@ -1,5 +1,6 @@
 +++
 title = "How to setup a HTTPs tunnel on Playit"
+requires_premium = true
 tags = ["https", "caddy"]
 +++
 

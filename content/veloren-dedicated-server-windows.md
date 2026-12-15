@@ -1,5 +1,6 @@
 +++
 title = "Setting up Veloren with playit"
+requires_premium = true
 tags = ["Veloren", "guide"]
 description_file = "descriptions/veloren.txt"
 +++

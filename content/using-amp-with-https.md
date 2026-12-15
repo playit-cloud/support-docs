@@ -1,5 +1,6 @@
 +++
 title = "Using AMP through playit.gg"
+requires_premium = true
 tags = ["AMP", "HTTPS", "guide"]
 description_file = "descriptions/using-amp-with-https.txt"
 +++

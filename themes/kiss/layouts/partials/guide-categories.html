@@ -1,0 +1,52 @@
+{{- $site := . -}}
+{{- $categories := slice -}}
+{{- $listed := slice -}}
+{{- $categoryDefinitions := $site.Data.categories.categories -}}
+{{- if not $categoryDefinitions -}}
+  {{- /* Read the catalog directly when a live reload has not mounted the site data yet. */ -}}
+  {{- if fileExists "data/categories.yaml" -}}
+    {{- with (try (readFile "data/categories.yaml" | transform.Unmarshal (dict "format" "yaml"))).Value -}}
+      {{- $categoryDefinitions = .categories -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and (not $categoryDefinitions) $site.RegularPages -}}
+    {{- warnf "Guide navigation could not load data/categories.yaml" -}}
+  {{- end -}}
+{{- end -}}
+{{- range $categoryDefinitions -}}
+  {{- $groups := slice -}}
+  {{- range .groups -}}
+    {{- $guides := slice -}}
+    {{- $allRequirePremium := true -}}
+    {{- range .guides -}}
+      {{- $label := .label -}}
+      {{- with $site.GetPage (printf "/%s" .page) -}}
+        {{- if and .IsPage (ne .Params.hidden true) (not (in $listed .RelPermalink)) -}}
+          {{- $guides = $guides | append (dict "page" . "label" $label) -}}
+          {{- $listed = $listed | append .RelPermalink -}}
+          {{- $allRequirePremium = and $allRequirePremium (eq .Params.requires_premium true) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $guides -}}
+      {{- $groups = $groups | append (dict "name" .name "guides" $guides "allRequirePremium" $allRequirePremium) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $groups -}}
+    {{- $categories = $categories | append (dict "id" .id "name" .name "groups" $groups) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Keep new guides discoverable until they are added to a category. */ -}}
+{{- $otherGuides := slice -}}
+{{- range (where $site.RegularPages "Params.hidden" "ne" true).ByTitle -}}
+  {{- if not (in $listed .RelPermalink) -}}
+    {{- $otherGuides = $otherGuides | append (dict "page" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- if $otherGuides -}}
+  {{- $groups := slice (dict "guides" $otherGuides) -}}
+  {{- $categories = $categories | append (dict "id" "other-guides" "name" "Other guides" "groups" $groups) -}}
+{{- end -}}
+
+{{- return $categories -}}

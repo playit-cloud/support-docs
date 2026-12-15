@@ -1,5 +1,6 @@
 +++
 title = "Add an external domain to playit.gg"
+requires_premium = true
 tags = ["external-domain"]
 description_file = "descriptions/add-external-domain.txt"
 +++
