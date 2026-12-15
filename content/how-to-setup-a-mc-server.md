@@ -44,7 +44,7 @@ With your `run` file created, let's start the server.
 
 > **On MacOS / Linux:** open the terminal to your minecraft server folder and run `bash ./run.sh`.
 
-The command line should show some logs and your minecraft server folder should be populated with new files and folders. Find and open the `eual.txt` file and replace `eula=false` with `eula=true`.
+The command line should show some logs and your minecraft server folder should be populated with new files and folders. Find and open the `eula.txt` file and replace `eula=false` with `eula=true`.
 
 **6. Run and connect to your server**
 
