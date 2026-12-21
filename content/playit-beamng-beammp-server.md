@@ -49,13 +49,13 @@ Open `BeamMP-Server.exe` again. Your console's output should look like this:
 {{< image src="post-img/playit-beammp-console_success.png" alt="Server Console Success" >}}
 
 ## Tunnel setup
-> Since the game uses both `TCP` and `UDP`, we will create a `TCP/UDP` tunnel. However, since TCP is not available to free users anymore, [playit premium](https://playit.gg/account/billing/shop/premium) is required.
+> Since the game uses both `TCP` and `UDP`, we will create a `TCP+UDP` tunnel. However, since TCP is not available to free users anymore, [playit premium](https://playit.gg/account/billing/shop/premium) is required.
 
 Add an [agent](https://playit.gg/account/agents) if you haven't done that yet.
 Configure the tunnel as follows:
 
 ```text
-Tunnel Type: TCP/UDP (protocol)
+Tunnel Type: TCP+UDP (protocol)
 Port Count: 1
 Local Port: 30814
 ```

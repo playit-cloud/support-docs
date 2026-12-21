@@ -38,7 +38,7 @@ Inside, you'll see the following file structure:
 To launch the server, double click on `LocalAdmin.exe`.
 This will ask for a little bit of setup, but it's pretty easy.
 
-The default port is `TCP/UDP 7777`, it can stay like that. You can just press enter and go to the next step
+The default port is `TCP+UDP 7777`, it can stay like that. You can just press enter and go to the next step
 
 {{< image src="post-img/playit-scpsl-serverconsole_port.png" alt="Server console setup" >}}
 
