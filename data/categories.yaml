@@ -44,6 +44,9 @@ categories:
           - { page: arma-3-server, label: Overview }
           - page: arma-3-windows
           - page: arma-3-linux
+      - name: Astroneer
+        guides:
+          - page: astroneer-dedicated-server-windows
       - name: Barotrauma
         guides:
           - { page: barotrauma-server, label: Overview }
