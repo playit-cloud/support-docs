@@ -108,6 +108,9 @@ categories:
           - { page: terraria-dedicated-server, label: Overview }
           - page: terraria-dedicated-server-windows
           - page: terraria-dedicated-server-linux
+          - { page: tmodloader-dedicated-server, label: tModLoader Overview }
+          - { page: tmodloader-dedicated-server-windows, label: tModLoader Windows }
+          - { page: tmodloader-dedicated-server-linux, label: tModLoader Linux }
       - name: Unturned
         guides:
           - { page: unturned-dedicated-server, label: Overview }
