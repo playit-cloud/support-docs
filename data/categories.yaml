@@ -42,6 +42,7 @@ categories:
       - name: ARK
         guides:
           - page: ark-survival-evolved-dedicated-server-windows
+        - page: ark-survival-ascended-dedicated-server-windows
       - name: Arma 3
         guides:
           - { page: arma-3-server, label: Overview }
