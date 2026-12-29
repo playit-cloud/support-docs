@@ -39,6 +39,9 @@ categories:
           - { page: 7days2die, label: Overview }
           - page: 7days2die-dedicated-server-windows
           - page: 7days2die-dedicated-server-linux
+      - name: ARK
+        guides:
+          - page: ark-survival-evolved-dedicated-server-windows
       - name: Arma 3
         guides:
           - { page: arma-3-server, label: Overview }

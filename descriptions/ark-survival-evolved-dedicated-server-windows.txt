@@ -1,0 +1,1 @@
+This guide will walk you through setting up an ARK: Survival Evolved dedicated server on Windows with playit.gg.
