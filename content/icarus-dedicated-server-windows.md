@@ -24,13 +24,13 @@ Now that we're in the SteamCMD directory, we need to tell it where it should dow
 You can now log into SteamCMD using `login anonymous`, and to download the server use `app_update 2089300 validate` where `2089300` is the Steam App ID.
 
 ### Configuring the server
-Create a new file at `<installdir>\Icarus\Saved\Config\WindowsServer\ServerSettings.ini`. Inside of the new file, paste the following content:
+Choose a data directory, for example `C:\IcarusServerData`. Create `C:\IcarusServerData\Saved\Config\WindowsServer\ServerSettings.ini` (creating the folders if needed) and paste the following content. The launch command below uses this same directory via `-UserDir=`.
 
 ```ini
 [/Script/Icarus.DedicatedServerSettings]
 SessionName=
 JoinPassword=
-MaxPlayers=
+MaxPlayers=8
 AdminPassword=
 ShutdownIfNotJoinedFor=300.000000
 ShutdownIfEmptyFor=300.000000
@@ -41,20 +41,20 @@ CreateProspect=
 ResumeProspect=True
 LastProspectName=
 ```
-Name the session a join and/or admin password if you desire.
+Set a unique `AdminPassword` before exposing the server: a blank value permits `/AdminLogin` without a password. Set `JoinPassword` to restrict access and adjust `MaxPlayers` as needed. `SessionName` currently has no effect; use `-SteamServerName` below. Logs can contain the join password, so redact it before sharing them.
 
 ### Starting the server
 A batch file can be created. It can be called anything, but `StartServer.bat` works just fine - put this in the install directory of the server's files.
 ```bat
-IcarusServer.exe -log
+IcarusServer.exe -Log -UserDir=C:\IcarusServerData -SteamServerName="My Icarus Server"
 ```
 
-This will open a command line interface to start the server with logging enabled. Otherwise, the server will open in the background with no verbose logging.
+Replace the example data path and server name with your own; quote a path containing spaces. Run the batch file from the server install directory. `-Log` opens the server log window. Keep the server and playit agent running, and wait for startup before adding the server to Steam Favorites.
 
 ### Creating a tunnel
-> This server uses `UDP 27015`, which means that all users can create this tunnel type.
+> This tunnel forwards the server's Steam query port, UDP 27015, for discovery. Set its local address to `127.0.0.1:27015` on the machine running the server.
 >
-> Steam Relay will be used for the game traffic, but the tunnel allows for the server to be found.
+> The discovery tunnel does not carry gameplay. Icarus uses Steam networking, including Steam Relay, for game traffic. Test the complete connection from outside your network.
 
 Set up the tunnel as follows:
 
@@ -73,7 +73,7 @@ Local Port: 27015
 
 You will need to add the server to your favorites.
 This can be done by going into `Steam > View > Game Servers` and then click the `+` button.
-Copy and paste the IP address or hostname, and then `OK`
+Enter the playit tunnel's public hostname or IP **with its public port** (for example, `hostname:port`), then click `OK`. The tunnel must be online and the server running for Steam to find it.
 
 {{< image src="post-img/playit-icarus-view_menu.png" alt="Steam \"View\" Menu" >}}
 
@@ -81,7 +81,7 @@ Copy and paste the IP address or hostname, and then `OK`
 
 {{< image src="post-img/playit-icarus-view_servers-added.png" alt="Steam \"Game Server\" Menu" >}}
 
-Once this has been added to the list of favorited servers, you can join from the game's own "Favorites" list.
+Add the found server to Steam Favorites, then in Icarus choose Join > Dedicated Servers > Favorites. Enter the join password if configured. From the server lobby, a player can create or load a prospect.
 
 {{< image src="post-img/playit-icarus-joinserver.png" alt="Icarus \"Favorites\" Menu" >}}
 
